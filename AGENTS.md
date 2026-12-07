@@ -34,3 +34,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Report checked, failed, and not-checked items separately. Include the actual command or observation and relevant limitations. Record significant verification evidence in PROCESS.md.
 - Do not claim complete coverage, animation fidelity, accessibility, or performance from unrelated passing tests.
 - If meaningful behavior remains unverified, state that clearly rather than adding weak tests to increase the count.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

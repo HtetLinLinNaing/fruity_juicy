@@ -74,3 +74,21 @@ Fresh verification for these review improvements (2026-11-02):
 Documentation-only update: reorganized README around setup, implemented experiences, animation behavior, fallbacks, and delivery status. Checked descriptions against package.json and the page, loading, hero, and collection source. Consolidated historical verification details into links to this file and removed the dated implementation-check paragraph as requested. Source-to-live parity and final submission status remain unconfirmed.
 
 Verification: reviewed the documentation diff, checked README local links and referenced project paths, and ran `git diff --check`. No application tests, build, browser checks, or deployment were run for this documentation-only update. Existing unrelated edits to next-env.d.ts were preserved.
+
+## Next.js security upgrade — 2026-12-08
+
+Updated pinned `next` and `eslint-config-next` from 16.4.3 to 16.5.1 and regenerated the npm lockfile. No application behavior changes were needed. Registry peer requirements accept the existing React 19.3.0, ESLint 9 and TypeScript 5.9 versions. Context7 supplied current documentation because it has no indexed 16.5.1 guide; also read the installed Next.js upgrade guidance before updating.
+
+The reported menu is Next.js's security upgrade reminder in `next dev` or `next build`. `npm run test` invokes only `vitest run`; it passed without the menu before the upgrade. Upgrade now stops the development/build command to begin upgrading, while Skip resumes it. Reminders remain enabled.
+
+Expected outcomes: both Next.js packages resolve to 16.5.1; the existing test command exits successfully; lint, types and production compilation remain valid. Relevant failures include package peer conflicts, changed image/component behavior, compilation errors and remaining security advisories. Existing behavior tests are reused; no test was added solely to assert a package version.
+
+Fresh checks:
+- Before upgrading, `npm run test`: 49 tests passed across five files.
+- After upgrading, `npm run test`: 49 tests passed across five files; no upgrade prompt.
+- `npm run lint`, `npm run typecheck`, and `npm run build`: passed. Build reported Next.js 16.5.1 and prerendered `/` and `/_not-found` without an upgrade prompt.
+- `npm ls next eslint-config-next`: both resolve to 16.5.1.
+- `npm audit --omit=dev`: zero vulnerabilities. Full `npm audit --json` exited 1 with nine findings (seven moderate, one high, one critical) in development dependencies, including cross-spawn, ws and the TypeScript ESLint/minimatch chain. These remain unresolved by this focused Next.js update.
+- Installation exited successfully but warned that Windows could not remove an old temporary SWC binary directory (EPERM). The upgraded build passed with the installed compiler.
+
+Limits: controlled DOM tests cover existing React/GSAP behavior with mocked geometry, media matching and image readiness; they do not verify native layout, networking or animation performance. No fresh browser, physical-device or deployed-site checks were run. The pre-existing next-env.d.ts development-type paths were restored after the build regenerated that file. No commit, push or deployment performed.

@@ -42,7 +42,7 @@ These experiences share one page. The “Meet the fruits” button is a visual i
 
 | Tool | Purpose |
 | --- | --- |
-| Next.js 16.4.3 and React 19.3.0 | App Router foundation, server-rendered content, and client-side readiness and animation coordination. |
+| Next.js 16.5.1 and React 19.3.0 | App Router foundation, server-rendered content, and client-side readiness and animation coordination. |
 | TypeScript | Component contracts, image readiness, and loading phases. |
 | GSAP 3.15.0 and ScrollTrigger | Entrance, idle, and reversible scroll timelines, with responsive cleanup. |
 | Tailwind CSS 4 and CSS Modules | Utility styling alongside detailed component compositions and responsive rules. Shared tokens live in `src/app/globals.css`. |
@@ -93,6 +93,8 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+`npm run test` runs Vitest once and exits. The Next.js security upgrade menu belongs to `npm run dev` or `npm run build`, rather than this test script. Keep Next.js and `eslint-config-next` on matching versions when applying an upgrade.
 
 Tests use real React components and GSAP/ScrollTrigger where relevant, with controlled geometry, media matching, image readiness, and clocks. Wrapper/page tests substitute the visual preloader; dedicated preloader tests use real GSAP. These checks protect coordination and failure cases but do not establish native browser layout, networking, or frame performance.
 
